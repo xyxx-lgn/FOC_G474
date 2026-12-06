@@ -1,0 +1,9 @@
+# CMake 构建输出和个人预设
+/build/
+/CMakeUserPresets.json
+
+# CubeMX 临时文件
+mx.scratch
+
+# clangd 本地索引
+/.cache/clangd/

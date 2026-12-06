@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>电感线圈生成器</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="simulation.css">
+  <script defer src="outline.js"></script>
+  <script defer src="validate.js"></script>
+  <script defer src="lead-fanout.js"></script>
+  <script defer src="rx-extrema.js"></script>
+  <script defer src="geometry.js"></script>
+  <script defer src="exporters.js"></script>
+  <script defer src="simulation.js"></script>
+  <script defer src="simulation-ui.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">LDC5071 · 环形 PCB</p>
+      <h1>电感线圈生成器</h1>
+      <p>同时生成固定线圈板和旋转靶板。用同一圆心检查绕线、换层和装配。</p>
+    </div>
+    <button id="reset" class="quiet" type="button">恢复 GIM4310-36 默认值</button>
+  </header>
+  <main>
+    <aside class="settings panel">
+      <div class="section-head">
+        <h2>设计参数</h2>
+        <span class="muted">尺寸 mm · 实时预览</span>
+      </div>
+      <form id="config" novalidate>
+        <fieldset>
+          <legend>定子与靶板</legend>
+          <div id="dimensions" class="fields"></div>
+        </fieldset>
+        <fieldset>
+          <legend>线圈与铜形</legend>
+          <div id="windings" class="fields"></div>
+          <p class="muted field-note">四层完整单环可选顶层＋内层 1 或顶层＋底层。单极对选「自动」时，两路 RX 主绕组按 90° 旋转对称，引出仍按指定角度走线。</p>
+        </fieldset>
+        <fieldset>
+          <legend>引出角度</legend>
+          <div id="lead-angles" class="fields"></div>
+          <p class="muted field-note">顶视图右侧为 0°，上方为 90°。四层完整单环可紧贴线圈区外沿引出。输入角度为每对焊盘的中心角。</p>
+        </fieldset>
+        <details>
+          <summary>制造尺寸与间距</summary>
+          <div id="fabrication" class="fields"></div>
+        </details>
+        <details>
+          <summary>安装孔、固定耳与靶板相位</summary>
+          <div id="mounting" class="fields"></div>
+        </details>
+        <button id="generate" type="submit" class="primary">立即刷新并检查</button>
+      </form>
+      <div class="config-actions">
+        <button id="save-config" class="quiet" type="button">保存参数</button>
+        <button id="load-config" class="quiet" type="button">读取参数</button>
+        <input id="config-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p id="config-message" role="status" class="muted config-message"></p>
+    </aside>
+    <section class="workspace">
+      <div class="panel preview">
+        <div class="section-head">
+          <h2>布线预览</h2>
+          <div class="segments" role="group" aria-label="预览模式">
+            <button data-view="stator" type="button" aria-pressed="true">定子</button>
+            <button data-view="rotor" type="button" aria-pressed="false">靶板</button>
+            <button data-view="both" type="button" aria-pressed="false">铜面相对</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div id="preview-layers" class="layer-list" role="group" aria-label="定子铜层"></div>
+          <div class="view-tools">
+            <select id="preview-winding" aria-label="预览绕组">
+              <option value="all">全部绕组</option>
+              <option value="tx">只看 TX</option>
+              <option value="cos">只看 COS</option>
+              <option value="sin">只看 SIN</option>
+            </select>
+            <button id="zoom-out" type="button" title="缩小" aria-label="缩小">−</button>
+            <button id="zoom-in" type="button" title="放大" aria-label="放大">＋</button>
+            <button id="fit" type="button">适应窗口</button>
+          </div>
+        </div>
+        <div id="stage">
+          <canvas id="drawing" aria-label="带轴线和毫米坐标的 PCB 铜图预览" tabindex="0"></canvas>
+          <div id="no-preview" hidden>输入可用参数后生成预览。</div>
+        </div>
+        <div class="preview-footer">
+          <span id="drawing-note"></span>
+          <div class="preview-actions">
+            <label id="angle-control" hidden>相对转角 <input id="preview-angle" type="range" min="0" max="360" step="0.1" value="0"> <output id="angle-value">0°</output></label>
+            <a class="preview-link" href="#simulation">波形与解算仿真 ↓</a>
+          </div>
+        </div>
+      </div>
+      <section id="simulation" class="panel" aria-label="波形与解算仿真"></section>
+      <div class="panel results">
+        <div class="section-head">
+          <h2>检查与导出</h2>
+          <span id="validation-badge" class="status" role="status">正在生成</span>
+        </div>
+        <p id="counts" class="muted"></p>
+        <p id="tx-summary" class="muted field-note" hidden></p>
+        <p id="rx-summary" class="muted field-note" hidden></p>
+        <p id="outer-band" class="muted field-note" hidden></p>
+        <div id="checks" aria-live="polite"></div>
+        <div id="terminals" class="pinouts"></div>
+        <div id="exports" class="exports"></div>
+        <p class="muted footnote">嘉立创 EDA 专业版分别导入两块板的 KiCad ZIP。Gerber 用于制板，DXF 用于机械定位。导入后保留每层的铜、过孔和板框。</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

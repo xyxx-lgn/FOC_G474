@@ -1,0 +1,51 @@
+.coil-simulation { min-width: 0; }
+.coil-simulation .section-head { align-items: baseline; }
+.coil-simulation .section-head p { margin: .3rem 0 0; }
+.sim-config, .sim-motion, .sim-injection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .55rem .7rem;
+  align-items: end;
+}
+.sim-motion { grid-template-columns: minmax(9rem, 2fr) minmax(4.2rem, .78fr) minmax(5rem, .85fr) minmax(5.5rem, .9fr); }
+.sim-motion, .sim-actions { margin-top: .68rem; }
+.sim-actions, .sim-legend, .sim-chart-head {
+  display: flex; flex-wrap: wrap; gap: .35rem .65rem; align-items: center;
+}
+.sim-actions button, .sim-chart-head button { font-size: .81rem; padding: .35rem .58rem; }
+.sim-actions #sim-play { background: var(--accent); color: white; border-color: var(--accent); min-width: 4.8rem; }
+.sim-actions #sim-play:hover:not(:disabled) { background: var(--accent-dark); }
+.sim-actions #sim-play[aria-pressed=true] { background: var(--accent-dark); }
+#sim-angle { accent-color: var(--accent); padding-inline: 0; margin: .35rem 0 .42rem; }
+.sim-injection { padding-top: .7rem; }
+.coil-simulation details { padding-bottom: 0; margin-top: .8rem; }
+.sim-note { line-height: 1.55; margin: .54rem 0 0; }
+.sim-metrics {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 6.5rem),1fr));
+  gap: .4rem; margin: .8rem 0;
+}
+.sim-metrics div { border: 1px solid #dce8e8; background: #f4f9f8; border-radius: 7px; padding: .45rem .55rem; }
+.sim-metrics dt { font-size: .74rem; color: var(--muted); }
+.sim-metrics dd { margin: .17rem 0 0; font-variant-numeric: tabular-nums; font-size: 1.08rem; font-weight: 700; }
+.sim-metrics div:first-child dd { color: var(--accent); }
+.sim-charts { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: .65rem; }
+.sim-chart { min-width: 0; background: #122633; color: #e7f4f6; border: 1px solid #234556; border-radius: 8px; padding: .52rem .56rem; }
+.sim-chart-head { justify-content: space-between; min-height: 1.6rem; }
+.sim-chart-head h3 { margin: 0; font-size: .79rem; }
+.sim-chart-head button { background: #1b3645; border-color: #426372; color: #e7f4f6; padding: .22rem .42rem; }
+.sim-chart-head button:hover:not(:disabled), .sim-chart-head button[aria-pressed=true] { border-color: #80b4af; background: #285258; }
+.sim-legend { font-size: .71rem; margin: .24rem 0 0; min-height: 1.15rem; }
+.sim-legend span { white-space: nowrap; }
+.sim-legend i { display: inline-block; width: .48rem; height: .48rem; vertical-align: .05em; margin-right: .28rem; border-radius: 50%; }
+.sim-chart canvas { display: block; width: 100%; height: 195px; }
+.sim-readings { margin: .55rem 0 0; width: 100%; border-collapse: collapse; text-align: left; font-size: .77rem; font-variant-numeric: tabular-nums; }
+.sim-readings th, .sim-readings td { padding: .22rem .29rem; border-bottom: 1px solid #dce8e8; }
+.sim-readings thead th { color: var(--muted); }
+.sim-readings th:not(:first-child), .sim-readings td { text-align: right; }
+@media (max-width: 1200px) and (min-width: 891px), (max-width: 650px) {
+  .sim-charts { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 510px) {
+  .sim-motion { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sim-chart canvas { height: 178px; }
+}

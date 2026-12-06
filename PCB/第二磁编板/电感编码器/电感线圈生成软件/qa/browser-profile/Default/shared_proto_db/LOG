@@ -1,0 +1,6 @@
+2026/12/02-01:32:29.284 d750 Reusing MANIFEST C:\Code\Motor_FOC\电感线圈生成软件\qa\browser-profile\Default\shared_proto_db/MANIFEST-000001
+2026/12/02-01:32:29.285 d750 Recovering log #10
+2026/12/02-01:32:29.292 d750 Reusing old log C:\Code\Motor_FOC\电感线圈生成软件\qa\browser-profile\Default\shared_proto_db/000010.log 
+2026/12/02-01:32:34.558 d1dc Level-0 table #14: started
+2026/12/02-01:32:34.566 d1dc Level-0 table #14: 145954 bytes OK
+2026/12/02-01:32:34.568 d1dc Delete type=0 #10
